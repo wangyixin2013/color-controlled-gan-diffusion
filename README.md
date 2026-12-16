@@ -2,11 +2,11 @@
 
 **Yixin Wang · University of Waterloo**
 
-[Full report](docs/CS680_report.pdf) · [Final results](results/experiment2/report_method_summary.csv) · [Checkpoints and raw samples](https://github.com/wangyixin2013/color-controlled-gan-diffusion/releases/tag/v1.0.0)
+[Final report](final_report/CS680_report.pdf) · [Final results](results/experiment2/report_method_summary.csv) · [Checkpoints and raw samples](https://github.com/wangyixin2013/color-controlled-gan-diffusion/releases/tag/v1.0.0)
 
 Can a GAN provide color control through the initial state of a frozen diffusion model? This completed research project trains a conditional GAN to generate a noisy intermediate image, then lets a pretrained DDPM finish generation **without color guidance during denoising**. Experiments on CIFAR-10 measure how the handoff timestep trades color accuracy against distribution quality and inference cost.
 
-![A latent vector and color target enter a conditional GAN; its intermediate state is denoised by a frozen DDPM without color guidance.](docs/figures/pipeline.png)
+![A latent vector and color target enter a conditional GAN; its intermediate state is denoised by a frozen DDPM without color guidance.](final_report/figures/pipeline.png)
 
 *The pipeline from the final report, showing the first evaluation sample at t=300 and c=0.3.*
 
@@ -37,19 +37,19 @@ For target-wise MAE and LPIPS, standard DDPM reuses the same 16 unconditional im
 
 Speedups are calculated from unrounded times. Timing uses batch size four on an NVIDIA GeForce RTX 2070 with Max-Q Design and excludes model loading, file I/O, and metric computation. These are inference savings; incomplete intermediate-GAN training-time records prevent a claim of lower total computation.
 
-![Paired color MAE and state-matched raw and centered SWD before and after denoising across six handoff timesteps.](docs/figures/paired-summary.png)
+![Paired color MAE and state-matched raw and centered SWD before and after denoising across six handoff timesteps.](final_report/figures/paired-summary.png)
 
 *Experiment 1: the same 384 hybrid samples before and after denoising. At t=300, mean MAE rises from 0.0486 to 0.1011; at t=500, from 0.0626 to 0.1563. SWD ratios compare generated states with references at the corresponding noise level; they do not establish perceptual improvement by themselves.*
 
-![Requested versus achieved green-to-red and green-to-blue margins for all nine methods.](docs/figures/final-response.png)
+![Requested versus achieved green-to-red and green-to-blue margins for all nine methods.](final_report/figures/final-response.png)
 
 *Requested versus achieved color margins. The dashed line denotes exact matching; error bars are standard errors over 16 images per target. Denoising can amplify a green bias and overshoot the requested margin.*
 
-![The first two evaluation images from each method for targets 0, 0.3, and 0.1.](docs/figures/visual-comparison.png)
+![The first two evaluation images from each method for targets 0, 0.3, and 0.1.](final_report/figures/visual-comparison.png)
 
 *The report's visual comparison: targets c=0, 0.3, and 0.1, with two samples per target. These are the first two evaluation samples, not examples selected for visual quality. Standard DDPM repeats its unconditional samples across targets.*
 
-The [full report](docs/CS680_report.pdf) contains the derivations, experimental protocol, paired bootstrap intervals, discussion, and references. [Full-precision CSVs and PDF figures](results/) accompany the results above.
+The [final report](final_report/CS680_report.pdf) contains the derivations, experimental protocol, paired bootstrap intervals, discussion, and references. [Full-precision CSVs and PDF figures](results/) accompany the results above.
 
 ## Method
 
@@ -178,7 +178,7 @@ color-controlled-gan-diffusion/
 ├── evaluate_x0_baseline.py
 ├── refine_guidance.py
 ├── assets/checkpoint_manifest.csv
-├── docs/
+├── final_report/
 │   ├── CS680_report.pdf
 │   └── figures/
 └── results/
